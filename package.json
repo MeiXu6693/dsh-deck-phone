@@ -1,0 +1,11 @@
+{
+  "name": "dsh-deck-phone",
+  "version": "0.1.0",
+  "description": "Optional phone control tools for DSH Deck on Android",
+  "type": "module",
+  "exports": "./lib/index.js",
+  "license": "GPL-3.0-only",
+  "files": ["lib", "cordis.patch.yml", "README.md", "LICENSE"],
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}},
+  "peerDependencies": {"@deepseek-ai/dsh-mcp-client": "0.2.2-rc.5 || 0.2.3-alpha.3 || ^0.2.2"}
+}
