@@ -2,7 +2,7 @@
 
 `dsh-deck-phone` 是 DSH Deck 的可选插件。启用后，Deck 中的 Agent 可以使用 Android 手机工具和后台副屏。插件通过本机 Deck Android 服务执行操作，支持跨会话互斥和用户接管通知。
 
-在 Deck 的插件设置中选中「手机控制」并确认安装。支持手动安装的 DSH 插件页面也可以输入 npm 包名 `dsh-deck-phone`。在插件设置中停用或卸载即可关闭手机工具。使用 `hand_to_user` 请求副屏接管，普通提问使用 DSH 自带的 `ask_user_question`。
+使用 Deck 插件组合包时，手机控制随「DSH Deck」一起安装并默认开启。可在 DSH 插件页打开「DSH Deck」详情，单独关闭「手机控制」。使用独立插件的 Deck 版本可以在 DSH 插件页按包名 `dsh-deck-phone` 安装。使用 `hand_to_user` 请求副屏接管，普通提问使用 DSH 自带的 `ask_user_question`。
 
 ## 开发和发布
 
