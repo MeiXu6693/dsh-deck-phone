@@ -1,5 +1,11 @@
 # DSH Deck 手机控制
 
-在 DSH Deck 的插件设置中安装并启用 `dsh-deck-phone`，让 Agent 使用后台屏和手机工具。插件通过本机 Deck Android 服务执行操作，支持接管通知和跨会话互斥。使用 `hand_to_user` 请求副屏接管，普通提问使用 DSH 自带的 `ask_user_question`。
+`dsh-deck-phone` 是 DSH Deck 的可选插件。启用后，Deck 中的 Agent 可以使用 Android 手机工具和后台副屏。插件通过本机 Deck Android 服务执行操作，支持跨会话互斥和用户接管通知。
 
-在 DSH 插件设置中停用该插件即可关闭手机工具。
+在 Deck 的插件设置中选中「手机控制」并确认安装。支持手动安装的 DSH 插件页面也可以输入 npm 包名 `dsh-deck-phone`。在插件设置中停用或卸载即可关闭手机工具。使用 `hand_to_user` 请求副屏接管，普通提问使用 DSH 自带的 `ask_user_question`。
+
+## 开发和发布
+
+使用 Node.js 22 或更新版本运行 `npm test`。测试会检查服务端入口语法及 npm 包中的 DSH 补丁和本地化文件。
+
+更新 `package.json` 和 `CHANGELOG.md` 后，推送与包版本一致的 `v` 标签。GitHub Actions 会运行测试，使用 npm Trusted Publishing 发布带 provenance 的 npm 包，并创建 GitHub Release。

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "手机控制",
+    "description": "让 Deck 中的 Agent 使用 Android 手机工具和后台副屏，支持请求用户接管。"
+  }
+}
