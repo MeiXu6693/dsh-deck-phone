@@ -67,6 +67,32 @@ test('forwards non tool methods once without injecting a callId', async () => {
   await proxy.close(); await up.close()
 })
 
+test('signs every forwarded request with the shared secret', async () => {
+  const { signature } = await import('../lib/retry-proxy.js')
+  let seen = null
+  let raw = null
+  const up = await new Promise(resolve => {
+    const server = createServer((req, res) => {
+      const chunks = []
+      req.on('data', c => chunks.push(c))
+      req.on('end', () => {
+        raw = Buffer.concat(chunks)
+        seen = req.headers['x-deck-signature']
+        res.writeHead(200, { 'content-type': 'application/json' })
+        res.end(JSON.stringify({ jsonrpc: '2.0', id: 1, result: {} }))
+      })
+    })
+    server.listen(0, '127.0.0.1', () => resolve({ url: `http://127.0.0.1:${server.address().port}/mcp`, close: () => new Promise(d => server.close(d)) }))
+  })
+  const proxy = await createRetryProxy({ targetUrl: up.url, logger: {}, secret: 'tok' })
+  await fetch(proxy.url, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+  })
+  assert.equal(seen, signature('tok', raw))
+  await proxy.close(); await up.close()
+})
+
 test('classifies transport errors as retryable', () => {
   assert.equal(retryable({ code: 'ECONNREFUSED' }), true)
   assert.equal(retryable({ message: 'socket hang up' }), true)
