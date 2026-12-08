@@ -1,6 +1,6 @@
 {
   "name": "dsh-deck-phone",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Optional phone control tools for DSH Deck on Android",
   "type": "module",
   "main": "./lib/index.js",
