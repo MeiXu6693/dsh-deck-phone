@@ -3,56 +3,28 @@ name: release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to publish (for example v0.3.23)
+        required: true
+        type: string
 
 permissions:
   contents: write
   id-token: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ github.event.inputs.tag || github.ref }}
   cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: MeiXu6693/dsh-release-actions/publish-npm@v1
         with:
-          node-version: '22'
-          registry-url: 'https://registry.npmjs.org'
-      - run: npm install --global npm@11
-      - name: Check tag matches package.json
-        run: |
-          node -e "const v=require('./package.json').version;const t=process.env.GITHUB_REF_NAME.replace(/^v/,'');if(v!==t){console.error('tag v'+t+' does not match package.json '+v);process.exit(1)}"
-      - run: npm test
-      - name: Check whether the version is already published
-        id: existing
-        run: |
-          VERSION="$(node -p "require('./package.json').version")"
-          LIVE="$(npm view "dsh-deck-phone@$VERSION" version 2>/dev/null || true)"
-          if [ "$LIVE" = "$VERSION" ]; then
-            echo "dsh-deck-phone@$VERSION is already live; skipping publish"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Publish to npm
-        if: steps.existing.outputs.skip != 'true'
-        run: npm publish --provenance --access public
-      - name: Wait for the version to go live
-        if: steps.existing.outputs.skip != 'true'
-        run: |
-          VERSION="$(node -p "require('./package.json').version")"
-          for i in $(seq 1 60); do
-            LIVE="$(npm view "dsh-deck-phone@$VERSION" version 2>/dev/null || true)"
-            if [ "$LIVE" = "$VERSION" ]; then
-              echo "dsh-deck-phone@$VERSION is live"
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "::warning::dsh-deck-phone@$VERSION is staged but not approved. Run: npm stage list && npm stage approve <stage-id> (2FA required), or turn off staged publishing for this package to publish directly."
-      - name: Create GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
-        env:
-          GH_TOKEN: ${{ github.token }}
+          package: dsh-deck-phone
+          tag: ${{ github.event.inputs.tag || github.ref_name }}
+          dist-tag: latest
