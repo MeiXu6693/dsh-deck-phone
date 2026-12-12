@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.2.0
+
+- 修复在 DSH 0.3.x 上启用不了的问题：`@deepseek-ai/dsh-mcp-client` 的 peer 范围从 `0.2.2-rc.5 || 0.2.3-alpha.3 || ^0.2.2` 放宽到 `>=0.2.2-rc.5 <0.4.0`。此前 0.3.x 不在范围内，DSH 的兼容性预检会把插件行强制 disable，插件页点了也启用不了、会话里也没有 phone 工具。
+- 从 Deck 组合包里拆出来独立发版：不再随 `dsh-deck-bridge` 一起发布，由 Deck 客户端按 `dsh-deck-phone` 单独安装与升级。
+
 ## 0.1.2
 
 - 本地重试代理：`tools/call` 注入稳定 `callId`，只对确认未送达的传输错误重试；每个请求带 HMAC 签名。

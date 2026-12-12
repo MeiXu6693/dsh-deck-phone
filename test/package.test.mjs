@@ -23,3 +23,11 @@ test('npm includes the DSH entry point, patch, and localized catalog metadata', 
     assert.ok(locale.meta.description)
   }
 })
+
+// DSH 的插件兼容性门禁只认 engines.dsh 和 @deepseek-ai/dsh* peer 范围：范围没盖住当前
+// 运行时，插件行会在启动预检里被强制 disable（插件页里表现为「启用不了」）。
+// 0.1.2 的 `^0.2.2` 把 DSH 0.3.x 挡在外面，这里防止再退回只认 0.2 的范围。
+test('peer 范围覆盖 DSH 0.2 与 0.3', () => {
+  const range = manifest.peerDependencies['@deepseek-ai/dsh-mcp-client']
+  assert.equal(range, '>=0.2.2-rc.5 <0.4.0')
+})

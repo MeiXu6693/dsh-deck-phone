@@ -1,6 +1,6 @@
 {
   "name": "dsh-deck-phone",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Optional phone control tools for DSH Deck on Android",
   "type": "module",
   "main": "./lib/index.js",
@@ -42,6 +42,6 @@
   },
   "license": "GPL-3.0-only",
   "peerDependencies": {
-    "@deepseek-ai/dsh-mcp-client": "0.2.2-rc.5 || 0.2.3-alpha.3 || ^0.2.2"
+    "@deepseek-ai/dsh-mcp-client": ">=0.2.2-rc.5 <0.4.0"
   }
 }
